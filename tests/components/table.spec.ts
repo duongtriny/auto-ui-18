@@ -7,6 +7,7 @@ test('Verify table', async ({ page }) => {
     let actualTableData = await getTabelDataByLabel('Table', expectedHeaders, page);
     let sortedActual = sortJson(actualTableData);
     let sortedExpected = sortJson(expectedTableData);
+    expect(sortedActual.length).toEqual(sortedExpected.length);
     expect(sortedActual).toEqual(expect.arrayContaining(sortedExpected));
 });
 
