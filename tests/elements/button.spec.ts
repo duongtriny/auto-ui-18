@@ -27,6 +27,6 @@ export async function clickButtonByLabel(label: string, page: Page) {
   await page.locator(xpath).click();
 }
 
-async function clickButtonByLabel2(label: string, page: Page) {
+export async function clickButtonByLabel2(label: string, page: Page) {
   await page.getByRole('button', { name: label }).click();
 }
