@@ -1,4 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
+import { clickButtonByLabel, inputTextByLabel } from '../../src/common';
 
 test('Verify login sucessful', async ({ page }) => {
     await page.goto('http://localhost:3000/admin/login');
@@ -13,15 +14,3 @@ test('Verify login sucessful', async ({ page }) => {
     //5. Verify it's on home page
     await expect(page.getByText('Sale Statistics')).toBeVisible();
 });
-
-async function clickButtonByLabel(label: string, page: Page) {
-    await page.getByRole('button', { name: label }).click();
-}
-
-async function inputTextByLabel(label: string, input: string, page: Page) {
-    let xpath = `(//label[normalize-space()='${label}']//following::*[self::input or self::textarea])[1]`;
-    let inputLocator = page.locator(xpath);
-    await inputLocator.click();
-    await inputLocator.clear();
-    await inputLocator.fill(input);
-}
