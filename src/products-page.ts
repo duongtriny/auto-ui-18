@@ -1,14 +1,23 @@
 import { Page } from "@playwright/test";
 
-export async function searchProductByKeyword(keyword: string, page: Page) {
-    let searchBoxLocator = page.locator('#keyword');
-    await searchBoxLocator.click();
-    await searchBoxLocator.clear();
-    await searchBoxLocator.fill(keyword);
-    await page.keyboard.press('Enter');
+export class ProductsPage {
+    page: Page;
 
-}
+    constructor(page: Page) {
+        this.page = page;
+    }
 
-export async function viewProductByName(name: string, page: Page) {
-    await page.getByRole('link', { name: name }).click();
+
+    async searchProductByKeyword(keyword: string) {
+        let searchBoxLocator = this.page.locator('#keyword');
+        await searchBoxLocator.click();
+        await searchBoxLocator.clear();
+        await searchBoxLocator.fill(keyword);
+        await this.page.keyboard.press('Enter');
+
+    }
+
+    async viewProductByName(name: string) {
+        await this.page.getByRole('link', { name: name }).click();
+    }
 }
