@@ -1,10 +1,9 @@
 import { Page } from "@playwright/test";
+import { CommonPage } from "./common-page";
 
-export class NewProductPage {
-    page: Page;
-
+export class NewProductPage extends CommonPage {
     constructor(page: Page) {
-        this.page = page;
+        super(page);
     }
 
     async selectCategoryByLabel(category: string) {

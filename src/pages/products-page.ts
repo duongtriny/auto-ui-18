@@ -1,10 +1,10 @@
 import { Page } from "@playwright/test";
+import { CommonPage } from "./common-page";
 
-export class ProductsPage {
-    page: Page;
+export class ProductsPage extends CommonPage {
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
     }
 
 
