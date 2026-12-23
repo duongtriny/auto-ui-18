@@ -12,13 +12,13 @@ test('Verify create product sucessful', async ({ page }) => {
     let productsPage = new ProductsPage(page);
     let editProductPage = new EditProductPage(page);
     await page.goto('http://localhost:3000/admin/login');
-    await expect(page.locator('.admin-login-form')).toBeVisible();
+    await loginPage.onPage();
     await loginPage.inputTextByLabel('Email', 'test@with.me');
     await loginPage.inputTextByLabel('Password', '1234567890');
     await loginPage.clickButtonByLabel('SIGN IN');
-    await expect(page.getByText('Sale Statistics')).toBeVisible();
+    await dashboardPage.onPage();
     await dashboardPage.selectMenuByLabel('New Product')
-    await expect(page.getByText('Create a new product')).toBeVisible();
+    await dashboardPage.onPage();
     const random = new Date().getTime();
     let productName = `Giay Bitis - ${random}`;
     await newProductPage.inputTextByLabel('Name', productName);
@@ -42,10 +42,11 @@ test('Verify create product sucessful', async ({ page }) => {
     await newProductPage.uploadFileByLabel('Media', 'data/imgs/bitis.webp');
     await newProductPage.clickButtonByLabel('Save');
     await newProductPage.verifyNotificationMessage('Product saved successfully!');
-    await newProductPage.selectMenuByLabel('Products')
+    await newProductPage.selectMenuByLabel('Products');
+    await productsPage.onPage();
     await productsPage.searchProductByKeyword(random.toString());
     await productsPage.viewProductByName(productName);
-    await expect(page.getByText(`Editing ${productName}`)).toBeVisible();
+    await editProductPage.oneEditPage(productName);
     expect(await editProductPage.getInputValueByLabel('Name')).toEqual(productName);
     expect(await editProductPage.getInputValueByLabel('SKU')).toEqual(`SKU-${random}`);
     expect(await editProductPage.getInputValueByLabel('Price')).toEqual('200');

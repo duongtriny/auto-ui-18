@@ -1,10 +1,15 @@
-import { Page } from "@playwright/test";
+import { expect, Page } from "@playwright/test";
 import { CommonPage } from "./common-page";
 
 export class ProductsPage extends CommonPage {
 
     constructor(page: Page) {
         super(page);
+    }
+
+    async onPage() {
+        let xpath = `//h1[contains(concat(' ', @class, ' '), ' page-heading-title ') and normalize-space()='Products']`;
+        await expect(this.page.locator(xpath)).toBeVisible();
     }
 
 

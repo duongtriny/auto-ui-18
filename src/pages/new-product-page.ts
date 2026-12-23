@@ -1,9 +1,13 @@
-import { Page } from "@playwright/test";
+import { expect, Page } from "@playwright/test";
 import { CommonPage } from "./common-page";
 
 export class NewProductPage extends CommonPage {
     constructor(page: Page) {
         super(page);
+    }
+
+    async onPage() {
+        await expect(this.page.getByText('Create a new product')).toBeVisible();
     }
 
     async selectCategoryByLabel(category: string) {
