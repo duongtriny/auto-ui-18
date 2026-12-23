@@ -1,12 +1,14 @@
 import { expect, Page } from "@playwright/test";
 import path from "path";
 
-export class CommonPage {
+export abstract class CommonPage {
     page: Page;
 
     constructor(page: Page) {
         this.page = page;
     }
+
+    abstract onPage(): void;
 
     async clickButtonByLabel(label: string) {
         await this.page.getByRole('button', { name: label }).click();
