@@ -1,0 +1,33 @@
+{
+    "name": "Giay Bitis - 1798295766163",
+    "product_id": "",
+    "sku": "SKU-1798295766163",
+    "price": "200",
+    "weight": "0.1",
+    "category_id": "3",
+    "tax_class": "1",
+    "description": "[]",
+    "images": [
+        "/assets/catalog/6227/8503/bitis.webp"
+    ],
+    "url_key": "giay-bitis-1798295766163",
+    "meta_title": "Meta title",
+    "meta_keywords": "Meta keywords",
+    "meta_description": "Meta description",
+    "status": "0",
+    "visibility": "0",
+    "manage_stock": "0",
+    "stock_availability": "0",
+    "qty": "100",
+    "group_id": "1",
+    "attributes": [
+        {
+            "attribute_code": "color",
+            "value": "2"
+        },
+        {
+            "attribute_code": "size",
+            "value": "5"
+        }
+    ]
+}

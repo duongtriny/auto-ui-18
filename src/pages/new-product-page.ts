@@ -1,4 +1,4 @@
-import { expect, Page } from "@playwright/test";
+import { expect, Page, request } from "@playwright/test";
 import { CommonPage } from "./common-page";
 
 export class NewProductPage extends CommonPage {
@@ -19,6 +19,32 @@ export class NewProductPage extends CommonPage {
         await this.page.keyboard.press('Enter');
         let categoryButtonXpath = `(//h3[normalize-space()='${category}']/following::button[normalize-space()='Select'])[1]`;
         await this.page.locator(categoryButtonXpath).click();
+    }
+
+    async createProductByApi(requestBody: any) {
+        const random = new Date().getTime();
+        let productName = `Giay Bitis - ${random}`;
+        let sku = `SKU-${random}`;
+        let urlKey = `giay-bitis-${random}`;
+        requestBody.name = productName;
+        requestBody.sku = sku;
+        requestBody.url_key = urlKey;
+        let cookies = await this.page.context().cookies();
+        let asid = cookies.find(obj => obj.name == 'asid');
+        let sid = cookies.find(obj => obj.name == 'sid');
+        let requestCookie = `asid=${asid?.value};sid=${sid?.value}`;
+        let req = await request.newContext();
+        await req.post(`http://localhost:3000/api/products`, {
+            headers: {
+                'Cookie': requestCookie,
+                'Content-Type': 'application/json'
+            },
+            data: requestBody
+        });
+        return {
+            random: random,
+            requestBody: requestBody
+        }
     }
 }
 
