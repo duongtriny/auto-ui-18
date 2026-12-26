@@ -63,6 +63,7 @@ test('Verify create product sucessful 1', async () => {
     expect(await editProductPage.getInputValueByLabel('Meta title')).toEqual('Meta title');
     expect(await editProductPage.getInputValueByLabel('Meta keywords')).toEqual('Meta keywords');
     expect(await editProductPage.getInputValueByLabel('Meta description')).toEqual('Meta description');
+    await editProductPage.deleteProductByApi();
 });
 
 test('Verify create product sucessful 2', async () => {
@@ -105,4 +106,5 @@ test('Verify create product sucessful 2', async () => {
     expect(await editProductPage.getInputValueByLabel('Meta title')).toEqual('Meta title');
     expect(await editProductPage.getInputValueByLabel('Meta keywords')).toEqual('Meta keywords');
     expect(await editProductPage.getInputValueByLabel('Meta description')).toEqual('Meta description');
+    await editProductPage.deleteProductByApi();
 });
