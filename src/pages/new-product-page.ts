@@ -30,10 +30,7 @@ export class NewProductPage extends CommonPage {
         requestBody.name = productName;
         requestBody.sku = sku;
         requestBody.url_key = urlKey;
-        let cookies = await this.page.context().cookies();
-        let asid = cookies.find(obj => obj.name == 'asid');
-        let sid = cookies.find(obj => obj.name == 'sid');
-        let requestCookie = `asid=${asid?.value};sid=${sid?.value}`;
+        let requestCookie = await this.getCookies();
         let req = await request.newContext();
         await req.post(CREATE_PRODUCT_API, {
             headers: {

@@ -53,4 +53,11 @@ export abstract class CommonPage {
         let xpath = `//div[@role='alert' and normalize-space()='${message}']`;
         await expect(this.page.locator(xpath)).toBeVisible();
     }
+
+    async getCookies() {
+        let cookies = await this.page.context().cookies();
+        let asid = cookies.find(obj => obj.name == 'asid');
+        let sid = cookies.find(obj => obj.name == 'sid');
+        return `asid=${asid?.value};sid=${sid?.value}`;
+    }
 }

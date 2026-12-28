@@ -1,18 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { LOGIN_URL } from '../../src/utils/constants-utils';
-import { UiMaganer } from '../../src/pages/ui-manager';
+import { adminTest } from '../../src/fixtures/admin-fixture';
 
-let ui: UiMaganer;
-
-test.beforeEach('Before each', async ({ page }) => {
-    ui = new UiMaganer(page);
-    await page.goto(LOGIN_URL);
-    await ui.loginPage.onPage();
-    await ui.loginPage.login();
-    await ui.dashboardPage.onPage();
-});
-
-test('Verify create product sucessful 1', async () => {
+adminTest('Verify create product sucessful 1', async ({ ui }) => {
     await ui.dashboardPage.selectMenuByLabel('New Product')
     await ui.newProductPage.onPage();
     const random = new Date().getTime();
@@ -55,7 +44,7 @@ test('Verify create product sucessful 1', async () => {
     await ui.editProductPage.deleteProductByApi();
 });
 
-test('Verify create product sucessful 2', async () => {
+adminTest('Verify create product sucessful 2', async ({ ui }) => {
     await ui.dashboardPage.selectMenuByLabel('New Product')
     await ui.newProductPage.onPage();
     const random = new Date().getTime();
@@ -98,7 +87,7 @@ test('Verify create product sucessful 2', async () => {
     await ui.editProductPage.deleteProductByApi();
 });
 
-test('Verify create product failed by server error', async ({ page }) => {
+adminTest('Verify create product failed by server error', async ({ ui }) => {
     await ui.dashboardPage.selectMenuByLabel('New Product')
     await ui.newProductPage.onPage();
     const random = new Date().getTime();
@@ -123,7 +112,7 @@ test('Verify create product failed by server error', async ({ page }) => {
     await ui.newProductPage.selectCategoryByLabel('Men');
     await ui.newProductPage.uploadFileByLabel('Media', 'data/imgs/bitis.webp');
 
-    page.route('**/api/products', async route => {
+    ui.page.route('**/api/products', async route => {
         await route.fulfill({
             status: 500,
             contentType: 'application/json',
