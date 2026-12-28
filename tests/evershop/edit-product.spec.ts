@@ -5,6 +5,7 @@ import { LoginPage } from '../../src/pages/login-page';
 import { DashboardPage } from '../../src/pages/dashboard-page';
 import { EditProductPage } from '../../src/pages/edit-product-page';
 import createProductBody from '../../data/products/create-new-product-data.json';
+import { LOGIN_URL } from '../../src/utils/constants-utils';
 
 let loginPage: LoginPage;
 let dashboardPage: DashboardPage;
@@ -18,7 +19,7 @@ test.beforeEach('Before each', async ({ page }) => {
     newProductPage = new NewProductPage(page);
     productsPage = new ProductsPage(page);
     editProductPage = new EditProductPage(page);
-    await page.goto('http://localhost:3000/admin/login');
+    await page.goto(LOGIN_URL);
     await loginPage.onPage();
     await loginPage.login();
     await dashboardPage.onPage();

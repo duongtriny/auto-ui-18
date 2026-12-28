@@ -1,5 +1,6 @@
 import { expect, Page, request } from "@playwright/test";
 import { NewProductPage } from "./new-product-page";
+import { BASE_URL } from "../utils/constants-utils";
 
 export class EditProductPage extends NewProductPage {
     constructor(page: Page) {
@@ -23,7 +24,7 @@ export class EditProductPage extends NewProductPage {
         let sid = cookies.find(obj => obj.name == 'sid');
         let requestCookie = `asid=${asid?.value};sid=${sid?.value}`;
         let req = await request.newContext();
-        await req.delete(`http://localhost:3000/api/products/${productId}`, {
+        await req.delete(`${BASE_URL}/api/products/${productId}`, {
             headers: {
                 'Cookie': requestCookie
             }

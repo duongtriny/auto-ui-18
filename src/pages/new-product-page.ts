@@ -1,5 +1,6 @@
 import { expect, Page, request } from "@playwright/test";
 import { CommonPage } from "./common-page";
+import { CREATE_PRODUCT_API } from "../utils/constants-utils";
 
 export class NewProductPage extends CommonPage {
     constructor(page: Page) {
@@ -34,7 +35,7 @@ export class NewProductPage extends CommonPage {
         let sid = cookies.find(obj => obj.name == 'sid');
         let requestCookie = `asid=${asid?.value};sid=${sid?.value}`;
         let req = await request.newContext();
-        await req.post(`http://localhost:3000/api/products`, {
+        await req.post(CREATE_PRODUCT_API, {
             headers: {
                 'Cookie': requestCookie,
                 'Content-Type': 'application/json'
