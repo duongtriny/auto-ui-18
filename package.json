@@ -3,13 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "allure-sr": "npx allure awesome allure-results --single-file"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
-    "@types/node": "^26.6.11"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.11",
+    "allure-playwright": "^3.17.0"
+  },
+  "dependencies": {
+    "allure": "^3.34.1"
   }
 }
