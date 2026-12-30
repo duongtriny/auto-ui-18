@@ -1,6 +1,7 @@
 import { expect, Page, request } from "@playwright/test";
 import { NewProductPage } from "./new-product-page";
 import { BASE_URL } from "../utils/constants-utils";
+import * as allure from "allure-js-commons";
 
 export class EditProductPage extends NewProductPage {
     constructor(page: Page) {
@@ -8,7 +9,9 @@ export class EditProductPage extends NewProductPage {
     }
 
     async oneEditPage(productName: string) {
-        await expect(this.page.getByText(`Editing ${productName}`)).toBeVisible();
+        await allure.step(`User is on Edit Product page`, async () => {
+            await expect(this.page.getByText(`Editing ${productName}`)).toBeVisible();
+        });
     }
 
     getProductId() {

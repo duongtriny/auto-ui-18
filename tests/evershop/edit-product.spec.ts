@@ -1,4 +1,3 @@
-import { expect } from '@playwright/test';
 import createProductBody from '../../data/products/create-new-product-data.json';
 import { adminTest } from '../../src/fixtures/admin-fixture';
 
@@ -16,14 +15,14 @@ adminTest('Verify edit product sucessful', async ({ ui }) => {
     await ui.productsPage.onPage();
     await ui.productsPage.searchProductByKeyword(productData.random.toString());
     await ui.productsPage.viewProductByName(`${productData.requestBody.name}-edited`);
-    expect(await ui.editProductPage.getInputValueByLabel('Name')).toEqual(`${productData.requestBody.name}-edited`);
-    expect(await ui.editProductPage.getInputValueByLabel('SKU')).toEqual(`SKU-${productData.random}`);
-    expect(await ui.editProductPage.getInputValueByLabel('Price')).toEqual('200');
-    expect(await ui.editProductPage.getInputValueByLabel('Weight')).toEqual('0.1');
-    expect(await ui.editProductPage.getInputValueByLabel('Quantity')).toEqual('100');
-    expect(await ui.editProductPage.getInputValueByLabel('Url key')).toEqual(`giay-bitis-${productData.random}`);
-    expect(await ui.editProductPage.getInputValueByLabel('Meta title')).toEqual('Meta title');
-    expect(await ui.editProductPage.getInputValueByLabel('Meta keywords')).toEqual('Meta keywords');
-    expect(await ui.editProductPage.getInputValueByLabel('Meta description')).toEqual('Meta description');
+    await ui.editProductPage.verifyValueOfField('Name', `${productData.requestBody.name}-edited`);
+    await ui.editProductPage.verifyValueOfField('SKU', `SKU-${productData.random}`);
+    await ui.editProductPage.verifyValueOfField('Price', '200');
+    await ui.editProductPage.verifyValueOfField('Weight', '0.1');
+    await ui.editProductPage.verifyValueOfField('Quantity', '100');
+    await ui.editProductPage.verifyValueOfField('Url key', `giay-bitis-${productData.random}`);
+    await ui.editProductPage.verifyValueOfField('Meta title', 'Meta title');
+    await ui.editProductPage.verifyValueOfField('Meta keywords', 'Meta keywords');
+    await ui.editProductPage.verifyValueOfField('Meta description', 'Meta description');
     await ui.editProductPage.deleteProductByApi();
 });

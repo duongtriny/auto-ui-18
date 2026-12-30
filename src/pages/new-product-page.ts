@@ -1,6 +1,7 @@
 import { expect, Page, request } from "@playwright/test";
 import { CommonPage } from "./common-page";
 import { CREATE_PRODUCT_API } from "../utils/constants-utils";
+import * as allure from "allure-js-commons";
 
 export class NewProductPage extends CommonPage {
     constructor(page: Page) {
@@ -8,18 +9,22 @@ export class NewProductPage extends CommonPage {
     }
 
     async onPage() {
-        await expect(this.page.getByText('Create a new product')).toBeVisible();
+        await allure.step(`User is on New Product page`, async () => {
+            await expect(this.page.getByText('Create a new product')).toBeVisible();
+        });
     }
 
     async selectCategoryByLabel(category: string) {
-        await this.page.getByRole('link', { name: 'Select category' }).click();
-        let searchCategoriesLocator = this.page.getByPlaceholder('Search categories');
-        await searchCategoriesLocator.click();
-        await searchCategoriesLocator.clear();
-        await searchCategoriesLocator.fill(category);
-        await this.page.keyboard.press('Enter');
-        let categoryButtonXpath = `(//h3[normalize-space()='${category}']/following::button[normalize-space()='Select'])[1]`;
-        await this.page.locator(categoryButtonXpath).click();
+        await allure.step(`Select product category "${category}"`, async () => {
+            await this.page.getByRole('link', { name: 'Select category' }).click();
+            let searchCategoriesLocator = this.page.getByPlaceholder('Search categories');
+            await searchCategoriesLocator.click();
+            await searchCategoriesLocator.clear();
+            await searchCategoriesLocator.fill(category);
+            await this.page.keyboard.press('Enter');
+            let categoryButtonXpath = `(//h3[normalize-space()='${category}']/following::button[normalize-space()='Select'])[1]`;
+            await this.page.locator(categoryButtonXpath).click();
+        });
     }
 
     async createProductByApi(requestBody: any) {

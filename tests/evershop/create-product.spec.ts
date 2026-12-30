@@ -1,4 +1,3 @@
-import { test, expect } from '@playwright/test';
 import { adminTest } from '../../src/fixtures/admin-fixture';
 
 adminTest('Verify create product sucessful 1', async ({ ui }) => {
@@ -32,15 +31,15 @@ adminTest('Verify create product sucessful 1', async ({ ui }) => {
     await ui.productsPage.searchProductByKeyword(random.toString());
     await ui.productsPage.viewProductByName(productName);
     await ui.editProductPage.oneEditPage(productName);
-    expect(await ui.editProductPage.getInputValueByLabel('Name')).toEqual(productName);
-    expect(await ui.editProductPage.getInputValueByLabel('SKU')).toEqual(`SKU-${random}`);
-    expect(await ui.editProductPage.getInputValueByLabel('Price')).toEqual('200');
-    expect(await ui.editProductPage.getInputValueByLabel('Weight')).toEqual('0.1');
-    expect(await ui.editProductPage.getInputValueByLabel('Quantity')).toEqual('100');
-    expect(await ui.editProductPage.getInputValueByLabel('Url key')).toEqual(`giay-bitis-${random}`);
-    expect(await ui.editProductPage.getInputValueByLabel('Meta title')).toEqual('Meta title');
-    expect(await ui.editProductPage.getInputValueByLabel('Meta keywords')).toEqual('Meta keywords');
-    expect(await ui.editProductPage.getInputValueByLabel('Meta description')).toEqual('Meta description');
+    await ui.editProductPage.verifyValueOfField('Name', productName);
+    await ui.editProductPage.verifyValueOfField('SKU', `SKU-${random}`);
+    await ui.editProductPage.verifyValueOfField('Price', '200');
+    await ui.editProductPage.verifyValueOfField('Weight', '0.1');
+    await ui.editProductPage.verifyValueOfField('Quantity', '100');
+    await ui.editProductPage.verifyValueOfField('Url key', `giay-bitis-${random}`);
+    await ui.editProductPage.verifyValueOfField('Meta title', 'Meta title');
+    await ui.editProductPage.verifyValueOfField('Meta keywords', 'Meta keywords');
+    await ui.editProductPage.verifyValueOfField('Meta description', 'Meta description');
     await ui.editProductPage.deleteProductByApi();
 });
 
@@ -75,15 +74,15 @@ adminTest('Verify create product sucessful 2', async ({ ui }) => {
     await ui.productsPage.searchProductByKeyword(random.toString());
     await ui.productsPage.viewProductByName(productName);
     await ui.editProductPage.oneEditPage(productName);
-    expect(await ui.editProductPage.getInputValueByLabel('Name')).toEqual(productName);
-    expect(await ui.editProductPage.getInputValueByLabel('SKU')).toEqual(`SKU-${random}`);
-    expect(await ui.editProductPage.getInputValueByLabel('Price')).toEqual('200');
-    expect(await ui.editProductPage.getInputValueByLabel('Weight')).toEqual('0.1');
-    expect(await ui.editProductPage.getInputValueByLabel('Quantity')).toEqual('100');
-    expect(await ui.editProductPage.getInputValueByLabel('Url key')).toEqual(`giay-bitis-${random}`);
-    expect(await ui.editProductPage.getInputValueByLabel('Meta title')).toEqual('Meta title');
-    expect(await ui.editProductPage.getInputValueByLabel('Meta keywords')).toEqual('Meta keywords');
-    expect(await ui.editProductPage.getInputValueByLabel('Meta description')).toEqual('Meta description');
+    await ui.editProductPage.verifyValueOfField('Name', productName);
+    await ui.editProductPage.verifyValueOfField('SKU', `SKU-${random}`);
+    await ui.editProductPage.verifyValueOfField('Price', '200');
+    await ui.editProductPage.verifyValueOfField('Weight', '0.1');
+    await ui.editProductPage.verifyValueOfField('Quantity', '100');
+    await ui.editProductPage.verifyValueOfField('Url key', `giay-bitis-${random}`);
+    await ui.editProductPage.verifyValueOfField('Meta title', 'Meta title');
+    await ui.editProductPage.verifyValueOfField('Meta keywords', 'Meta keywords');
+    await ui.editProductPage.verifyValueOfField('Meta description', 'Meta description');
     await ui.editProductPage.deleteProductByApi();
 });
 
