@@ -17,6 +17,12 @@ export abstract class CommonPage {
         });
     }
 
+    async clickLinkByLabel(label: string) {
+        await allure.step(`Click on link "${label}"`, async () => {
+            await this.page.getByRole('link', { name: label }).click();
+        });
+    }
+
     async inputTextByLabel(label: string, input: string) {
         await allure.step(`Fill value "${input}" into field "${label}"`, async () => {
             let xpath = `(//label[normalize-space()='${label}']//following::*[self::input or self::textarea])[1]`;
